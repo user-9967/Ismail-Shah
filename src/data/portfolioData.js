@@ -9,7 +9,7 @@ export const PROFILE = {
   brand: 'IB products',
   links: {
     github: 'https://github.com/user-9967',
-    linkedin: 'https://www.linkedin.com/in/ismail-shah',
+    linkedin: 'https://www.linkedin.com/in/ismail-shah-b179b5420?utm_source=share_via&utm_content=profile&utm_medium=member_android',
     resume: '/Ismail-Shah-Resume.pdf',
   },
 };
