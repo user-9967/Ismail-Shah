@@ -16,7 +16,7 @@
   }
 
   body {
-    background-color: #f9f6f0;
+    background-color: #ffffff;
     color: #0a0a0a;
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
@@ -67,33 +67,6 @@
     color: CanvasText;
     -webkit-text-stroke: 0;
   }
-}
-
-/* Subtle paper grain & architectural grid */
-.paper-grain {
-  background-image: radial-gradient(rgba(10, 10, 10, 0.05) 1px, transparent 0);
-  background-size: 16px 16px;
-}
-
-/* Flowing soft connector animation */
-@keyframes flowSoftLine {
-  from {
-    stroke-dashoffset: 24;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.flow-soft-line {
-  stroke-dasharray: 6 6;
-  animation: flowSoftLine 0.9s linear infinite;
-}
-
-/* NIKAR poster halftone texture for project cards */
-.nikar-halftone {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 0);
-  background-size: 16px 16px;
 }
 
 /* Subtle e-ink architectural grid background */
