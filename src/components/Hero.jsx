@@ -6,8 +6,37 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-16"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-[#FAF8F4] pb-16"
     >
+      {/* Recessed Peach Paper Sun + Distant Paper-Cut Mountain Ridge (00 Hero Only) */}
+      <svg
+        viewBox="0 0 1440 340"
+        preserveAspectRatio="xMidYMin slice"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 z-0 h-56 w-full sm:h-72"
+      >
+        <defs>
+          <filter id="heroTopWashi" x="-10%" y="-15%" width="120%" height="145%">
+            <feDropShadow dx="0" dy="6" stdDeviation="9" floodColor="#0a0a0a" floodOpacity="0.1" />
+          </filter>
+          <filter id="heroSunRecess" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#7c2d12" floodOpacity="0.18" />
+          </filter>
+          <radialGradient id="heroPeachSun" cx="45%" cy="38%" r="60%">
+            <stop offset="0%" stopColor="#FCE1CE" />
+            <stop offset="55%" stopColor="#F5B293" />
+            <stop offset="100%" stopColor="#E99372" />
+          </radialGradient>
+        </defs>
+        <circle cx="1220" cy="110" r="48" fill="url(#heroPeachSun)" filter="url(#heroSunRecess)" />
+        <path
+          d="M720,0 L1440,0 L1440,180 C1280,120 1120,210 920,145 C820,112 760,40 720,0 Z"
+          fill="#F1ECE2"
+          opacity="0.7"
+          filter="url(#heroTopWashi)"
+        />
+      </svg>
+
       {/* Static Alabaster Scalloped Mist Waves & Detailed Ink Pine Silhouettes */}
       <svg
         viewBox="0 0 1440 270"

@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Pause, Play, RotateCw, Terminal } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Pause, Play, RotateCw } from 'lucide-react';
 import { WORKFLOW_PIPELINES } from '../data/portfolioData';
 
 export default function WorkflowAnimation() {
   const [pipelineId, setPipelineId] = useState(WORKFLOW_PIPELINES[0].id);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(() => {
     if (typeof window === 'undefined') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,19 +16,10 @@ export default function WorkflowAnimation() {
 
   useEffect(() => {
     if (!isPlaying) return undefined;
-    const stepMs = 3200;
-    const tickMs = 50;
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + (tickMs / stepMs) * 100;
-        if (next >= 100) {
-          setActiveIndex((idx) => (idx + 1) % stages.length);
-          return 0;
-        }
-        return next;
-      });
-    }, tickMs);
-    return () => clearInterval(timer);
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % stages.length);
+    }, 3200);
+    return () => clearInterval(interval);
   }, [isPlaying, stages.length]);
 
   const activeStage = stages[activeIndex] || stages[0];
@@ -37,18 +27,15 @@ export default function WorkflowAnimation() {
   const handleSelectPipeline = (id) => {
     setPipelineId(id);
     setActiveIndex(0);
-    setProgress(0);
   };
 
   const handleSelectStage = (index) => {
     setActiveIndex(index);
-    setProgress(0);
     setIsPlaying(false);
   };
 
   const handleStepNext = () => {
     setIsPlaying(false);
-    setProgress(0);
     setActiveIndex((prev) => (prev + 1) % stages.length);
   };
 
@@ -57,21 +44,24 @@ export default function WorkflowAnimation() {
       id="workflow"
       tabIndex={-1}
       aria-labelledby="workflow-heading"
-      className="border-b border-[#e5e5e5] bg-[#F5F2EB]/78 py-16 backdrop-blur-[2px] sm:py-20"
+      className="border-b border-[#e5e5e5] bg-neutral-50 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
-              04 / SYSTEM PIPELINE TELEMETRY
+              04 / HOW IT WORKS
             </p>
             <h2
               id="workflow-heading"
               className="font-display text-2xl font-bold tracking-tight text-[#0a0a0a] sm:text-4xl"
             >
-              /BUILD-TO-EDGE WORKFLOW
+              /APP WORKFLOW
             </h2>
+            <p className="mt-2 max-w-xl text-sm text-neutral-600">
+              {activePipeline.subtitle}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -99,7 +89,7 @@ export default function WorkflowAnimation() {
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#0a0a0a] bg-[#0a0a0a] px-4 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#181818] cursor-pointer"
             >
               <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Step Stage</span>
+              <span>Next Step</span>
             </button>
           </div>
         </div>
@@ -127,11 +117,11 @@ export default function WorkflowAnimation() {
           })}
         </div>
 
-        {/* Interactive Node Graph + E-ink Terminal */}
+        {/* Clean Step Grid + Plain-English Explanation (No Loading Bar) */}
         <div className="overflow-hidden rounded-2xl border border-[#e5e5e5] bg-white shadow-[0_1px_0_0_#e5e5e5]">
           <div
             role="group"
-            aria-label="Deployment workflow stages"
+            aria-label="App workflow steps"
             className="grid grid-cols-1 divide-y divide-[#e5e5e5] border-b border-[#e5e5e5] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
           >
             {stages.map((stage, idx) => {
@@ -144,7 +134,7 @@ export default function WorkflowAnimation() {
                   type="button"
                   onClick={() => handleSelectStage(idx)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`relative flex min-h-[112px] flex-col justify-between p-5 text-left transition-colors cursor-pointer ${
+                  className={`flex min-h-[112px] flex-col justify-between p-5 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#0a0a0a] text-white'
                       : 'bg-white text-[#0a0a0a] hover:bg-neutral-50'
@@ -156,7 +146,7 @@ export default function WorkflowAnimation() {
                         isActive ? 'text-neutral-300' : 'text-neutral-400'
                       }`}
                     >
-                      STAGE {stage.step}
+                      STEP {stage.step}
                     </span>
 
                     <span
@@ -171,14 +161,14 @@ export default function WorkflowAnimation() {
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
                           isActive
-                            ? 'animate-ping bg-emerald-400'
+                            ? 'bg-emerald-400'
                             : isCompleted
                               ? 'bg-[#0a0a0a]'
                               : 'bg-neutral-300'
                         }`}
                         aria-hidden="true"
                       />
-                      <span>{isActive ? 'Active' : isCompleted ? 'Done' : 'Queued'}</span>
+                      <span>{isActive ? 'Active' : isCompleted ? 'Done' : 'Next'}</span>
                     </span>
                   </div>
 
@@ -187,77 +177,44 @@ export default function WorkflowAnimation() {
                       {stage.shortLabel}
                     </p>
                     <p
-                      className={`mt-1 font-mono text-[11px] ${
-                        isActive ? 'text-neutral-400' : 'text-neutral-500'
+                      className={`mt-1 text-xs ${
+                        isActive ? 'text-neutral-300' : 'text-neutral-500'
                       }`}
                     >
-                      {stage.metrics.layer}
+                      {stage.subtitle || stage.layer}
                     </p>
                   </div>
-
-                  {/* Minimalist animated loading bar on active stage */}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-0 h-[2px] bg-white transition-[width] duration-75"
-                      style={{ width: `${isPlaying ? progress : 100}%` }}
-                    />
-                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* E-ink Terminal Readout */}
+          {/* Plain-English Readout Card */}
           <div className="grid grid-cols-1 gap-6 bg-[#0a0a0a] p-6 text-white lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-neutral-400">
-                <Terminal className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <div className="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+                <ArrowRight className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>
-                  {activePipeline.label.toUpperCase()} // {activeStage.step} // {activeStage.label}
+                  {activePipeline.label.toUpperCase()} // STEP {activeStage.step} — {activeStage.label}
                 </span>
               </div>
 
-              <div className="rounded-xl border border-[#262626] bg-[#181818] p-4 font-mono text-xs sm:text-sm">
-                <p className="text-neutral-200">
-                  <span className="mr-2 select-none text-emerald-400">$</span>
-                  <span>{activeStage.command}</span>
-                </p>
-                <p className="mt-2 border-t border-[#262626] pt-2 text-xs text-neutral-400">
-                  → {activeStage.output}
-                </p>
-              </div>
-
-              <p className="mt-3 text-sm text-neutral-300">{activeStage.description}</p>
+              <p className="text-sm leading-relaxed text-neutral-200 sm:text-base">
+                {activeStage.summary}
+              </p>
             </div>
 
-            {/* Live Stage Metrics */}
-            <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1">
-              <div className="rounded-xl border border-[#262626] bg-[#181818] px-4 py-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-                  Response / Telemetry
-                </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-white">
-                  {activeStage.metrics.latency}
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#262626] bg-[#181818] px-4 py-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-                  Integrity Check
-                </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-emerald-400">
-                  {activeStage.metrics.integrity}
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#262626] bg-[#181818] px-4 py-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-                  Sequence Mode
-                </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-neutral-200">
-                  {isPlaying ? 'AUTO-STEP' : 'MANUAL'}
-                </p>
-              </div>
-            </div>
+            <ul className="flex flex-wrap gap-2 lg:col-span-4 lg:flex-col lg:items-end">
+              {activeStage.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#262626] bg-[#181818] px-3 py-1 font-mono text-[11px] text-neutral-200"
+                >
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
