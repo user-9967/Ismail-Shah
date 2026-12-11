@@ -1,32 +1,55 @@
 import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCw, Terminal } from 'lucide-react';
-import { WORKFLOW_STAGES } from '../data/portfolioData';
+import { WORKFLOW_PIPELINES } from '../data/portfolioData';
 
 export default function WorkflowAnimation() {
+  const [pipelineId, setPipelineId] = useState(WORKFLOW_PIPELINES[0].id);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(() => {
     if (typeof window === 'undefined') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
+  const activePipeline =
+    WORKFLOW_PIPELINES.find((p) => p.id === pipelineId) || WORKFLOW_PIPELINES[0];
+  const stages = activePipeline.stages;
+
   useEffect(() => {
     if (!isPlaying) return undefined;
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % WORKFLOW_STAGES.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, [isPlaying]);
+    const stepMs = 3200;
+    const tickMs = 50;
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        const next = prev + (tickMs / stepMs) * 100;
+        if (next >= 100) {
+          setActiveIndex((idx) => (idx + 1) % stages.length);
+          return 0;
+        }
+        return next;
+      });
+    }, tickMs);
+    return () => clearInterval(timer);
+  }, [isPlaying, stages.length]);
 
-  const activeStage = WORKFLOW_STAGES[activeIndex];
+  const activeStage = stages[activeIndex] || stages[0];
+
+  const handleSelectPipeline = (id) => {
+    setPipelineId(id);
+    setActiveIndex(0);
+    setProgress(0);
+  };
 
   const handleSelectStage = (index) => {
     setActiveIndex(index);
+    setProgress(0);
     setIsPlaying(false);
   };
 
   const handleStepNext = () => {
     setIsPlaying(false);
-    setActiveIndex((prev) => (prev + 1) % WORKFLOW_STAGES.length);
+    setProgress(0);
+    setActiveIndex((prev) => (prev + 1) % stages.length);
   };
 
   return (
@@ -38,7 +61,7 @@ export default function WorkflowAnimation() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
               04 / SYSTEM PIPELINE TELEMETRY
@@ -51,7 +74,6 @@ export default function WorkflowAnimation() {
             </h2>
           </div>
 
-          {/* Controls: Pause/Play (no aria-pressed since label changes) + Step */}
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
@@ -82,15 +104,37 @@ export default function WorkflowAnimation() {
           </div>
         </div>
 
+        {/* Project Pipeline Switcher */}
+        <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Select project workflow">
+          {WORKFLOW_PIPELINES.map((pipe) => {
+            const selected = pipe.id === pipelineId;
+            return (
+              <button
+                key={pipe.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => handleSelectPipeline(pipe.id)}
+                className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                  selected
+                    ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
+                    : 'border-[#e5e5e5] bg-white text-neutral-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                }`}
+              >
+                {pipe.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Interactive Node Graph + E-ink Terminal */}
         <div className="overflow-hidden rounded-2xl border border-[#e5e5e5] bg-white shadow-[0_1px_0_0_#e5e5e5]">
-          {/* Node Pipeline Row */}
           <div
             role="group"
             aria-label="Deployment workflow stages"
             className="grid grid-cols-1 divide-y divide-[#e5e5e5] border-b border-[#e5e5e5] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
           >
-            {WORKFLOW_STAGES.map((stage, idx) => {
+            {stages.map((stage, idx) => {
               const isActive = idx === activeIndex;
               const isCompleted = idx < activeIndex;
 
@@ -100,7 +144,7 @@ export default function WorkflowAnimation() {
                   type="button"
                   onClick={() => handleSelectStage(idx)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`relative flex min-h-[104px] flex-col justify-between p-5 text-left transition-colors cursor-pointer ${
+                  className={`relative flex min-h-[112px] flex-col justify-between p-5 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#0a0a0a] text-white'
                       : 'bg-white text-[#0a0a0a] hover:bg-neutral-50'
@@ -127,7 +171,7 @@ export default function WorkflowAnimation() {
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
                           isActive
-                            ? 'bg-emerald-400'
+                            ? 'animate-ping bg-emerald-400'
                             : isCompleted
                               ? 'bg-[#0a0a0a]'
                               : 'bg-neutral-300'
@@ -151,11 +195,12 @@ export default function WorkflowAnimation() {
                     </p>
                   </div>
 
-                  {/* Subtle active bottom bar */}
+                  {/* Animated progress beam on active stage */}
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-0.5 bg-white"
+                      className="absolute bottom-0 left-0 h-1 bg-emerald-400 transition-[width] duration-75"
+                      style={{ width: `${isPlaying ? progress : 100}%` }}
                     />
                   )}
                 </button>
@@ -169,7 +214,7 @@ export default function WorkflowAnimation() {
               <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-neutral-400">
                 <Terminal className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>
-                  {activeStage.step} // {activeStage.label}
+                  {activePipeline.label.toUpperCase()} // {activeStage.step} // {activeStage.label}
                 </span>
               </div>
 
@@ -190,7 +235,7 @@ export default function WorkflowAnimation() {
             <div className="grid grid-cols-3 gap-2.5 lg:col-span-4 lg:grid-cols-1">
               <div className="rounded-xl border border-[#262626] bg-[#181818] px-4 py-3">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-                  Response / Latency
+                  Response / Telemetry
                 </p>
                 <p className="mt-1 font-mono text-sm font-semibold text-white">
                   {activeStage.metrics.latency}

@@ -42,7 +42,7 @@ function ProjectScreenshot({ project }) {
               )}
               <span>Preview Container</span>
             </span>
-            <span className="font-mono text-[11px] text-neutral-500">{project.index} / 02</span>
+            <span className="font-mono text-[11px] text-neutral-500">{project.index} / 04</span>
           </div>
 
           <div className="my-auto grid grid-cols-3 gap-2.5 opacity-85" aria-hidden="true">
@@ -228,7 +228,7 @@ export default function Projects() {
                     aria-label={`Open ${project.title} live demo`}
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#0a0a0a] px-4 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#181818]"
                   >
-                    <span>Live Demo</span>
+                    <span>{project.ctaLabel || 'Live Demo'}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
