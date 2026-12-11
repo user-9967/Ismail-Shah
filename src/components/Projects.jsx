@@ -102,7 +102,7 @@ export default function Projects() {
       id="work"
       tabIndex={-1}
       aria-labelledby="work-heading"
-      className="border-b border-[#e5e5e5] bg-white/75 py-16 backdrop-blur-[1px] sm:py-24"
+      className="border-b border-[#e5e5e5] bg-[#FAF8F3]/65 py-16 backdrop-blur-[2px] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

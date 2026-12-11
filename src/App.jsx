@@ -9,7 +9,7 @@ import PaperCutBackdrop from './components/PaperCutBackdrop';
 
 export default function App() {
   return (
-    <div className="relative min-h-dvh bg-white text-[#0a0a0a]">
+    <div className="relative min-h-dvh bg-[#FAF8F3] text-[#0a0a0a]">
       <PaperCutBackdrop />
       <div className="relative z-10">
         <Navbar />

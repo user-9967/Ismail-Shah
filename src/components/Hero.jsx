@@ -6,35 +6,65 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-10"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-14"
     >
-      {/* Minimalist monochrome cut-paper ridges */}
+      {/* Botanical Wayfare Paper-Cut Hills & Pine/Leaf Silhouettes */}
       <svg
-        viewBox="0 0 1440 190"
+        viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 z-0 h-24 w-full sm:h-32"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-32 w-full sm:h-40"
       >
         <defs>
-          <filter id="heroMinPaper" x="-10%" y="-20%" width="120%" height="140%">
-            <feDropShadow dx="0" dy="-5" stdDeviation="7" floodColor="#0a0a0a" floodOpacity="0.06" />
+          <filter id="heroBotanicalShadow" x="-10%" y="-20%" width="120%" height="140%">
+            <feDropShadow dx="0" dy="-5" stdDeviation="8" floodColor="#1c241e" floodOpacity="0.1" />
           </filter>
         </defs>
+
+        {/* Soft layered sage & cream paper-cut ridges */}
         <path
-          d="M0,85 C260,35 490,115 770,62 C1030,14 1250,92 1440,48 L1440,190 L0,190 Z"
-          fill="#F4F4F4"
-          filter="url(#heroMinPaper)"
+          d="M0,105 C260,45 490,138 770,78 C1030,22 1250,108 1440,58 L1440,240 L0,240 Z"
+          fill="#E4EDE0"
+          filter="url(#heroBotanicalShadow)"
         />
         <path
-          d="M0,125 C310,85 540,150 830,104 C1110,60 1280,130 1440,98 L1440,190 L0,190 Z"
-          fill="#EAEAEA"
-          filter="url(#heroMinPaper)"
+          d="M0,148 C310,98 540,175 830,122 C1110,70 1280,152 1440,115 L1440,240 L0,240 Z"
+          fill="#D0DFCA"
+          filter="url(#heroBotanicalShadow)"
         />
         <path
-          d="M0,162 C380,136 650,182 980,148 C1200,124 1340,164 1440,146 L1440,190 L0,190 Z"
-          fill="#FFFFFF"
-          filter="url(#heroMinPaper)"
+          d="M0,188 C360,154 630,210 950,168 C1180,138 1330,186 1440,164 L1440,240 L0,240 Z"
+          fill="#9EB89B"
+          filter="url(#heroBotanicalShadow)"
         />
+        <path
+          d="M0,214 C410,192 680,228 1000,202 C1210,185 1350,215 1440,204 L1440,240 L0,240 Z"
+          fill="#2B3A2E"
+          filter="url(#heroBotanicalShadow)"
+        />
+
+        {/* Left & Right Paper-Cut Botanical Trees & Ferns (keeps center clear) */}
+        <g fill="#2B3A2E" filter="url(#heroBotanicalShadow)">
+          {/* Right pine silhouette inspired by paper-cut illustration */}
+          <rect x="1352" y="76" width="4" height="145" />
+          <ellipse cx="1354" cy="76" rx="34" ry="12" />
+          <ellipse cx="1330" cy="108" rx="28" ry="10" />
+          <ellipse cx="1376" cy="122" rx="26" ry="9" />
+          <rect x="1302" y="128" width="3" height="92" />
+          <ellipse cx="1303" cy="128" rx="24" ry="9" />
+
+          {/* Left botanical fern fronds */}
+          <path d="M22,224 C34,185 52,160 76,144 C64,178 46,204 30,226 Z" />
+          <path d="M36,226 C56,195 82,180 112,175 C90,198 66,216 44,228 Z" />
+        </g>
+
+        {/* Tiny soft apricot & cream paper blossoms */}
+        <g>
+          <circle cx="78" cy="198" r="5" fill="#F4BA9D" />
+          <circle cx="96" cy="208" r="4" fill="#FAF8F3" />
+          <circle cx="1328" cy="194" r="5" fill="#F4BA9D" />
+          <circle cx="1384" cy="188" r="4" fill="#FAF8F3" />
+        </g>
       </svg>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
