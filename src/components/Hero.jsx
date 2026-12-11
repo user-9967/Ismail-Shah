@@ -6,64 +6,84 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-14"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-16"
     >
-      {/* Botanical Wayfare Paper-Cut Hills & Pine/Leaf Silhouettes */}
+      {/* Static Alabaster Scalloped Mist Waves & Detailed Ink Pine Silhouettes */}
       <svg
-        viewBox="0 0 1440 240"
+        viewBox="0 0 1440 270"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 z-0 h-32 w-full sm:h-40"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-36 w-full sm:h-44"
       >
         <defs>
-          <filter id="heroBotanicalShadow" x="-10%" y="-20%" width="120%" height="140%">
-            <feDropShadow dx="0" dy="-5" stdDeviation="8" floodColor="#1c241e" floodOpacity="0.1" />
+          <filter id="heroCutShadow" x="-10%" y="-25%" width="120%" height="150%">
+            <feDropShadow dx="0" dy="-5" stdDeviation="7" floodColor="#0a0a0a" floodOpacity="0.12" />
           </filter>
+          <linearGradient id="waveIvory1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#EAE5DC" />
+          </linearGradient>
+          <linearGradient id="waveIvory2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#F9F7F2" />
+            <stop offset="100%" stopColor="#E1DBD0" />
+          </linearGradient>
+          <linearGradient id="waveIvory3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#F2EFE8" />
+            <stop offset="100%" stopColor="#D6CFC3" />
+          </linearGradient>
         </defs>
 
-        {/* Soft layered sage & cream paper-cut ridges */}
+        {/* Overlapping hand-cut scalloped paper mist layers */}
         <path
-          d="M0,105 C260,45 490,138 770,78 C1030,22 1250,108 1440,58 L1440,240 L0,240 Z"
-          fill="#E4EDE0"
-          filter="url(#heroBotanicalShadow)"
+          d="M0,105 Q150,55 310,100 T620,90 T940,108 T1240,80 T1440,95 L1440,270 L0,270 Z"
+          fill="url(#waveIvory1)"
+          filter="url(#heroCutShadow)"
         />
         <path
-          d="M0,148 C310,98 540,175 830,122 C1110,70 1280,152 1440,115 L1440,240 L0,240 Z"
-          fill="#D0DFCA"
-          filter="url(#heroBotanicalShadow)"
+          d="M0,142 Q190,98 370,138 T730,126 T1090,145 T1440,120 L1440,270 L0,270 Z"
+          fill="url(#waveIvory2)"
+          filter="url(#heroCutShadow)"
         />
         <path
-          d="M0,188 C360,154 630,210 950,168 C1180,138 1330,186 1440,164 L1440,240 L0,240 Z"
-          fill="#9EB89B"
-          filter="url(#heroBotanicalShadow)"
+          d="M0,178 Q170,142 350,175 T710,165 T1070,180 T1440,162 L1440,270 L0,270 Z"
+          fill="url(#waveIvory3)"
+          filter="url(#heroCutShadow)"
         />
         <path
-          d="M0,214 C410,192 680,228 1000,202 C1210,185 1350,215 1440,204 L1440,240 L0,240 Z"
-          fill="#2B3A2E"
-          filter="url(#heroBotanicalShadow)"
+          d="M0,206 Q230,180 460,206 T920,196 T1440,202 L1440,270 L0,270 Z"
+          fill="#FAF8F4"
+          filter="url(#heroCutShadow)"
         />
 
-        {/* Left & Right Paper-Cut Botanical Trees & Ferns (keeps center clear) */}
-        <g fill="#2B3A2E" filter="url(#heroBotanicalShadow)">
-          {/* Right pine silhouette inspired by paper-cut illustration */}
-          <rect x="1352" y="76" width="4" height="145" />
-          <ellipse cx="1354" cy="76" rx="34" ry="12" />
-          <ellipse cx="1330" cy="108" rx="28" ry="10" />
-          <ellipse cx="1376" cy="122" rx="26" ry="9" />
-          <rect x="1302" y="128" width="3" height="92" />
-          <ellipse cx="1303" cy="128" rx="24" ry="9" />
+        {/* Ink-Black Paper-Cut Pine Trees & Ridge Grass (Left & Right Corners) */}
+        <g fill="#0a0a0a" filter="url(#heroCutShadow)">
+          {/* Bottom dark ink ridge */}
+          <path d="M0,238 C160,218 290,252 460,248 C650,244 820,262 1040,242 C1210,226 1330,196 1440,186 L1440,270 L0,270 Z" />
 
-          {/* Left botanical fern fronds */}
-          <path d="M22,224 C34,185 52,160 76,144 C64,178 46,204 30,226 Z" />
-          <path d="M36,226 C56,195 82,180 112,175 C90,198 66,216 44,228 Z" />
-        </g>
+          {/* Tall slender right pine cluster */}
+          <path d="M1374,210 L1377,52 L1381,210 Z" />
+          <path d="M1340,224 L1342,96 L1345,224 Z" />
+          <path d="M1302,232 L1304,132 L1307,232 Z" />
+          {/* Right pine needle fans */}
+          <path d="M1344,58 Q1378,34 1412,58 Q1390,66 1378,60 Q1365,66 1344,58 Z" />
+          <path d="M1346,86 Q1376,66 1406,86 Q1388,92 1377,88 Q1362,92 1346,86 Z" />
+          <path d="M1316,102 Q1344,82 1370,102 Q1354,108 1343,104 Q1330,108 1316,102 Z" />
+          <path d="M1362,118 Q1394,98 1424,118 Q1404,124 1392,120 Q1376,124 1362,118 Z" />
+          <path d="M1278,136 Q1305,118 1332,136 Q1316,142 1304,138 Q1290,142 1278,136 Z" />
+          <path d="M1314,154 Q1346,136 1376,154 Q1358,160 1345,156 Q1330,160 1314,154 Z" />
 
-        {/* Tiny soft apricot & cream paper blossoms */}
-        <g>
-          <circle cx="78" cy="198" r="5" fill="#F4BA9D" />
-          <circle cx="96" cy="208" r="4" fill="#FAF8F3" />
-          <circle cx="1328" cy="194" r="5" fill="#F4BA9D" />
-          <circle cx="1384" cy="188" r="4" fill="#FAF8F3" />
+          {/* Left low pine cluster */}
+          <path d="M46,242 L48,142 L51,242 Z" />
+          <path d="M84,244 L86,168 L88,244 Z" />
+          <path d="M118,246 L120,186 L122,246 Z" />
+          <path d="M18,148 Q48,128 78,148 Q60,154 48,150 Q34,154 18,148 Z" />
+          <path d="M26,174 Q50,156 74,174 Q58,179 49,176 Q38,179 26,174 Z" />
+          <path d="M62,172 Q86,154 110,172 Q95,177 86,174 Q74,177 62,172 Z" />
+          <path d="M98,190 Q120,174 142,190 Q128,195 120,192 Q110,195 98,190 Z" />
+
+          {/* Tiny ridge grass tufts */}
+          <path d="M180,242 L176,228 L182,240 L185,225 L186,242 Z" />
+          <path d="M1245,222 L1241,208 L1247,220 L1250,205 L1251,222 Z" />
         </g>
       </svg>
 

@@ -57,7 +57,7 @@ export default function WorkflowAnimation() {
       id="workflow"
       tabIndex={-1}
       aria-labelledby="workflow-heading"
-      className="border-b border-[#e5e5e5] bg-[#F5F7F2]/75 py-16 backdrop-blur-[2px] sm:py-20"
+      className="border-b border-[#e5e5e5] bg-[#F5F2EB]/78 py-16 backdrop-blur-[2px] sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}

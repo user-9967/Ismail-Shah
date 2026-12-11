@@ -1,92 +1,86 @@
 export default function PaperCutBackdrop() {
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FAF8F3]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FAF8F4]"
       aria-hidden="true"
     >
-      {/* Subtle physical paper grain */}
-      <div className="paper-grain absolute inset-0 opacity-[0.4]" />
+      {/* Subtle tactile washi paper grain */}
+      <div className="paper-grain absolute inset-0 opacity-[0.42]" />
 
-      {/* Top Hero Sky: Soft Glowing Peach Paper Sun + Layered Sage Hills */}
+      {/* Upper paper-cut arch & recessed warm peach sun + mist ridges */}
       <svg
-        viewBox="0 0 1440 460"
+        viewBox="0 0 1440 520"
         preserveAspectRatio="xMidYMin slice"
-        className="absolute left-0 top-0 h-[420px] w-full"
+        className="absolute left-0 top-0 h-[460px] w-full"
       >
         <defs>
-          <filter id="softPaperShadow" x="-10%" y="-15%" width="120%" height="140%">
-            <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#1c241e" floodOpacity="0.1" />
+          <filter id="washiShadow" x="-10%" y="-15%" width="120%" height="145%">
+            <feDropShadow dx="0" dy="7" stdDeviation="10" floodColor="#0a0a0a" floodOpacity="0.11" />
           </filter>
-          <radialGradient id="paperSunGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#F5B89A" stopOpacity="0.95" />
-            <stop offset="65%" stopColor="#FAD6C2" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#FAF8F3" stopOpacity="0" />
+          <filter id="sunRecess" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#7c2d12" floodOpacity="0.18" />
+          </filter>
+          <radialGradient id="peachSun" cx="45%" cy="38%" r="60%">
+            <stop offset="0%" stopColor="#FCE1CE" />
+            <stop offset="55%" stopColor="#F5B293" />
+            <stop offset="100%" stopColor="#E99372" />
           </radialGradient>
+          <linearGradient id="ridgeGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FAF8F4" />
+            <stop offset="100%" stopColor="#EAE5DC" />
+          </linearGradient>
+          <linearGradient id="ridgeGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#F3EFE7" />
+            <stop offset="100%" stopColor="#DFD9CE" />
+          </linearGradient>
         </defs>
 
-        {/* Soft Glowing Peach Sun */}
-        <circle cx="1160" cy="140" r="115" fill="url(#paperSunGlow)" />
-        <circle
-          cx="1160"
-          cy="140"
-          r="56"
-          fill="#F4BA9D"
-          filter="url(#softPaperShadow)"
-        />
+        {/* Recessed Peach Sun */}
+        <circle cx="1165" cy="145" r="56" fill="url(#peachSun)" filter="url(#sunRecess)" />
 
-        {/* Layered Soft Sage & Cream Paper Hills */}
+        {/* Distant layered paper-cut mountain ridges */}
         <path
-          d="M0,190 C280,120 490,235 790,155 C1060,82 1260,185 1440,125 L1440,0 L0,0 Z"
-          fill="#F1ECE1"
-          filter="url(#softPaperShadow)"
+          d="M680,320 L880,175 L1015,245 L1215,92 L1390,210 L1440,185 L1440,0 L0,0 L0,255 L140,175 L340,260 L530,195 Z"
+          fill="url(#ridgeGrad1)"
+          filter="url(#washiShadow)"
         />
         <path
-          d="M0,115 C240,165 470,70 760,125 C1040,178 1240,75 1440,118 L1440,0 L0,0 Z"
-          fill="#E6EFE2"
-          opacity="0.75"
-          filter="url(#softPaperShadow)"
+          d="M0,180 C210,120 390,235 640,155 C870,82 1080,195 1440,118 L1440,0 L0,0 Z"
+          fill="url(#ridgeGrad2)"
+          filter="url(#washiShadow)"
         />
       </svg>
 
-      {/* Mid-Viewport Soft Botanical Paper-Cut Hills + Left/Right Fern Leaves */}
+      {/* Mid-page stacked alabaster scalloped paper mist waves */}
       <svg
-        viewBox="0 0 1440 440"
+        viewBox="0 0 1440 420"
         preserveAspectRatio="none"
-        className="absolute left-0 top-[38%] h-[360px] w-full"
+        className="absolute left-0 top-[40%] h-[360px] w-full"
       >
         <defs>
-          <filter id="midPaperShadow" x="-10%" y="-20%" width="120%" height="150%">
-            <feDropShadow dx="0" dy="7" stdDeviation="11" floodColor="#1c241e" floodOpacity="0.1" />
+          <filter id="mistShadow" x="-10%" y="-20%" width="120%" height="150%">
+            <feDropShadow dx="0" dy="-5" stdDeviation="9" floodColor="#0a0a0a" floodOpacity="0.1" />
           </filter>
+          <linearGradient id="mistFillA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#ECE7DE" />
+          </linearGradient>
+          <linearGradient id="mistFillB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#F8F5EF" />
+            <stop offset="100%" stopColor="#E3DDD2" />
+          </linearGradient>
         </defs>
+
         <path
-          d="M0,155 C290,80 540,210 860,125 C1140,52 1290,165 1440,105 L1440,320 C1180,375 910,250 620,315 C360,372 170,260 0,300 Z"
-          fill="#E4EDE0"
-          filter="url(#midPaperShadow)"
+          d="M0,140 Q180,75 360,130 T720,115 T1080,135 T1440,105 L1440,320 Q1260,365 1080,325 T720,335 T360,315 T0,340 Z"
+          fill="url(#mistFillA)"
+          filter="url(#mistShadow)"
         />
         <path
-          d="M0,215 C330,155 590,260 910,185 C1180,122 1310,215 1440,175 L1440,345 C1160,390 880,295 600,348 C340,395 160,295 0,330 Z"
-          fill="#D2E0CC"
-          filter="url(#midPaperShadow)"
+          d="M0,200 Q200,145 420,195 T840,180 T1220,205 T1440,175 L1440,360 Q1220,395 980,355 T540,365 T0,370 Z"
+          fill="url(#mistFillB)"
+          filter="url(#mistShadow)"
         />
-
-        {/* Subtle Left Botanical Paper-Cut Leaves */}
-        <g fill="#7F9B82" opacity="0.55" filter="url(#midPaperShadow)">
-          <path d="M-10,295 C25,245 55,210 92,185 C75,235 45,275 10,315 Z" />
-          <path d="M12,310 C42,272 82,250 128,242 C95,275 58,302 22,325 Z" />
-          <path d="M-8,255 C12,205 32,165 62,135 C54,185 32,230 6,272 Z" />
-        </g>
-
-        {/* Subtle Right Botanical Paper-Cut Leaves + Soft Apricot Blossoms */}
-        <g fill="#5B785F" opacity="0.55" filter="url(#midPaperShadow)">
-          <path d="M1450,245 C1410,195 1375,165 1335,142 C1355,192 1388,232 1430,268 Z" />
-          <path d="M1432,268 C1395,232 1352,212 1305,206 C1342,238 1380,262 1420,284 Z" />
-        </g>
-        <g fill="#F2B89B" opacity="0.85">
-          <circle cx="1335" cy="142" r="7" />
-          <circle cx="1305" cy="206" r="6" />
-          <circle cx="92" cy="185" r="6" />
-        </g>
       </svg>
     </div>
   );
