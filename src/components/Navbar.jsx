@@ -1,33 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE, PROJECTS } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { id: 'work', label: 'Work', count: '02', href: '#work' },
+  {
+    id: 'work',
+    label: 'Work',
+    count: String(PROJECTS.length).padStart(2, '0'),
+    href: '#work',
+  },
   { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
-  const [activeId, setActiveId] = useState('work');
+  const [supportsNativeScrollspy] = useState(
+    () => typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto')
+  );
+  const [activeId, setActiveId] = useState(() => (supportsNativeScrollspy ? '' : 'work'));
   const [menuOpen, setMenuOpen] = useState(false);
   const popoverRef = useRef(null);
 
-  // Scrollspy: update active section & aria-current cleanly
+  // Scrollspy: mirror native :target-current into aria-current, or run IntersectionObserver fallback
   useEffect(() => {
-    const supportsScrollTargetGroup =
-      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group', 'auto');
-
-    if (supportsScrollTargetGroup) {
+    if (supportsNativeScrollspy) {
       const syncAriaCurrent = () => {
         const currentLink = document.querySelector('.scrollspy-nav a:target-current');
-        if (currentLink) {
-          const href = currentLink.getAttribute('href') || '';
-          if (href.startsWith('#')) {
-            setActiveId(href.slice(1));
-          }
-        }
+        const href = currentLink?.getAttribute('href') || '';
+        setActiveId(href.startsWith('#') ? href.slice(1) : '');
       };
       syncAriaCurrent();
       document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
@@ -50,7 +51,7 @@ export default function Navbar() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [supportsNativeScrollspy]);
 
   // Sync popover open/close state with native popover toggle events
   useEffect(() => {
@@ -103,13 +104,14 @@ export default function Navbar() {
         <nav className="scrollspy-nav hidden items-center gap-7 md:flex" aria-label="Primary">
           {NAV_ITEMS.map((item) => {
             const isCurrent = activeId === item.id;
+            const fallbackClass = !supportsNativeScrollspy && isCurrent ? 'target-current' : '';
             return (
               <a
                 key={item.id}
                 href={item.href}
                 aria-current={isCurrent ? 'true' : undefined}
-                className={`scrollspy-link inline-flex items-baseline gap-1 py-1 text-sm font-medium transition-colors ${
-                  isCurrent ? 'target-current text-[#0a0a0a]' : 'text-neutral-500 hover:text-[#0a0a0a]'
+                className={`scrollspy-link inline-flex items-baseline gap-1 py-1 text-sm font-medium transition-colors ${fallbackClass} ${
+                  isCurrent ? 'text-[#0a0a0a]' : 'text-neutral-500 hover:text-[#0a0a0a]'
                 }`}
               >
                 <span>{item.label}</span>

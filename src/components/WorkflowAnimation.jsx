@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCw } from 'lucide-react';
 import { WORKFLOW_PIPELINES } from '../data/portfolioData';
 
 export default function WorkflowAnimation() {
   const [pipelineId, setPipelineId] = useState(WORKFLOW_PIPELINES[0].id);
   const [activeIndex, setActiveIndex] = useState(0);
+  const pipeTabRefs = useRef([]);
   const [isPlaying, setIsPlaying] = useState(() => {
     if (typeof window === 'undefined') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,6 +28,22 @@ export default function WorkflowAnimation() {
   const handleSelectPipeline = (id) => {
     setPipelineId(id);
     setActiveIndex(0);
+  };
+
+  const handlePipelineKeyDown = (e, index) => {
+    const count = WORKFLOW_PIPELINES.length;
+    let nextIndex = null;
+
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = count - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      handleSelectPipeline(WORKFLOW_PIPELINES[nextIndex].id);
+      pipeTabRefs.current[nextIndex]?.focus();
+    }
   };
 
   const handleSelectStage = (index) => {
@@ -96,15 +113,20 @@ export default function WorkflowAnimation() {
 
         {/* Project Pipeline Switcher */}
         <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Select project workflow">
-          {WORKFLOW_PIPELINES.map((pipe) => {
+          {WORKFLOW_PIPELINES.map((pipe, index) => {
             const selected = pipe.id === pipelineId;
             return (
               <button
                 key={pipe.id}
+                ref={(el) => {
+                  pipeTabRefs.current[index] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => handleSelectPipeline(pipe.id)}
+                onKeyDown={(e) => handlePipelineKeyDown(e, index)}
                 className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                   selected
                     ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'

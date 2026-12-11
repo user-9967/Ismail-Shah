@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Layers, Monitor, Terminal } from 'lucide-react';
 import { PROJECTS, PROJECT_TABS } from '../data/portfolioData';
 
@@ -6,9 +6,9 @@ function ProjectScreenshot({ project }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#e5e5e5] bg-neutral-100">
+    <div className="relative flex aspect-[16/10] w-full flex-col overflow-hidden border-b border-[#e5e5e5] bg-neutral-100">
       {/* Browser chrome top bar */}
-      <div className="flex items-center justify-between border-b border-[#e5e5e5] bg-white px-3.5 py-2">
+      <div className="flex shrink-0 items-center justify-between border-b border-[#e5e5e5] bg-white px-3.5 py-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full border border-[#0a0a0a]" />
           <span className="h-2 w-2 rounded-full border border-neutral-400" />
@@ -32,11 +32,11 @@ function ProjectScreenshot({ project }) {
           fetchPriority={project.index === '01' || project.index === '02' ? 'high' : 'auto'}
           onError={() => setImgFailed(true)}
           decoding="async"
-          className="h-[calc(100%-33px)] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+          className="min-h-0 w-full flex-1 object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
         />
       ) : (
         /* Architectural drop-in wireframe container when screenshot PNG is not yet placed */
-        <div className="swiss-grid-bg flex h-[calc(100%-33px)] w-full flex-col justify-between p-5 text-[#0a0a0a]">
+        <div className="swiss-grid-bg flex min-h-0 w-full flex-1 flex-col justify-between p-5 text-[#0a0a0a]">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0a0a0a] bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider">
               {project.id === 'linkflow' ? (
@@ -75,11 +75,52 @@ function ProjectScreenshot({ project }) {
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState('all');
+  const tablistRef = useRef(null);
   const tabRefs = useRef([]);
 
   const filteredProjects = PROJECTS.filter((project) =>
     project.categories.includes(activeTab)
   );
+
+  // Fallback scrollability edge fades when CSS scroll-driven animations are unsupported
+  useEffect(() => {
+    const scroller = tablistRef.current;
+    if (!scroller) return undefined;
+    if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')) {
+      return undefined;
+    }
+
+    const first = scroller.firstElementChild;
+    const last = scroller.lastElementChild;
+    if (!first || !last) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, intersectionRatio } of entries) {
+          scroller.classList.toggle(
+            target === first ? 'more-start' : 'more-end',
+            intersectionRatio < 1
+          );
+        }
+      },
+      { root: scroller, threshold: 1, rootMargin: '1px' }
+    );
+
+    observer.observe(first);
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, []);
+
+  const selectTab = (index) => {
+    const tab = PROJECT_TABS[index];
+    if (!tab) return;
+    setActiveTab(tab.id);
+    tabRefs.current[index]?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+      container: 'nearest',
+    });
+  };
 
   const handleTabKeyDown = (e, index) => {
     const count = PROJECT_TABS.length;
@@ -92,7 +133,7 @@ export default function Projects() {
 
     if (nextIndex !== null) {
       e.preventDefault();
-      setActiveTab(PROJECT_TABS[nextIndex].id);
+      selectTab(nextIndex);
       tabRefs.current[nextIndex]?.focus();
     }
   };
@@ -107,7 +148,7 @@ export default function Projects() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#e5e5e5] pb-6 md:flex-row md:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
               01 / PORTFOLIO ARCHIVE
             </p>
@@ -119,11 +160,12 @@ export default function Projects() {
             </h2>
           </div>
 
-          {/* Single-row horizontal scrolling Tablist */}
+          {/* Single-row scrollbar-free horizontal Tablist */}
           <div
+            ref={tablistRef}
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex items-center gap-2 overflow-x-auto pb-1"
+            className="swiss-tablist max-w-full shrink-0 gap-1.5 sm:gap-2"
           >
             {PROJECT_TABS.map((tab, index) => {
               const isSelected = activeTab === tab.id;
@@ -138,9 +180,9 @@ export default function Projects() {
                   id={`tab-${tab.id}`}
                   aria-selected={isSelected}
                   tabIndex={isSelected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => selectTab(index)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`swiss-tab inline-flex min-h-[42px] items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-medium tracking-tight transition-colors cursor-pointer ${
+                  className={`swiss-tab inline-flex min-h-[42px] items-center gap-1.5 px-3 py-2 font-mono text-xs font-medium tracking-tight transition-colors sm:px-3.5 cursor-pointer ${
                     isSelected
                       ? 'text-[#0a0a0a]'
                       : 'text-neutral-500 hover:text-[#0a0a0a]'

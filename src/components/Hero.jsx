@@ -6,14 +6,14 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-[#FAF8F4] pb-16"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-[#FAF8F4] pb-20 sm:pb-16"
     >
       {/* Recessed Peach Paper Sun + Distant Paper-Cut Mountain Ridge (00 Hero Only) */}
       <svg
-        viewBox="0 0 1440 340"
-        preserveAspectRatio="xMidYMin slice"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="xMaxYMin slice"
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 z-0 h-56 w-full sm:h-72"
+        className="pointer-events-none absolute right-0 top-0 z-0 h-56 w-full sm:h-96"
       >
         <defs>
           <filter id="heroTopWashi" x="-10%" y="-15%" width="120%" height="145%">
@@ -28,11 +28,11 @@ export default function Hero() {
             <stop offset="100%" stopColor="#E99372" />
           </radialGradient>
         </defs>
-        <circle cx="1220" cy="110" r="48" fill="url(#heroPeachSun)" filter="url(#heroSunRecess)" />
+        <circle cx="1295" cy="212" r="44" fill="url(#heroPeachSun)" filter="url(#heroSunRecess)" />
         <path
-          d="M720,0 L1440,0 L1440,180 C1280,120 1120,210 920,145 C820,112 760,40 720,0 Z"
+          d="M840,0 L1440,0 L1440,120 C1310,88 1170,132 1030,92 C935,65 880,32 840,0 Z"
           fill="#F1ECE2"
-          opacity="0.7"
+          opacity="0.72"
           filter="url(#heroTopWashi)"
         />
       </svg>
@@ -116,11 +116,11 @@ export default function Hero() {
         </g>
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Top Swiss Metadata Bar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4 font-mono text-xs uppercase tracking-widest text-neutral-500">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[#e5e5e5] pb-4 font-mono text-xs uppercase tracking-widest text-neutral-500">
           <span>/00 — PORTFOLIO INDEX</span>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
             <span>{PROFILE.location}</span>
             <span aria-hidden="true">·</span>
             <span>CHN CERTIFIED</span>

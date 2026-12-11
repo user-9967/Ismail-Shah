@@ -137,7 +137,7 @@ export default function Capabilities() {
                       </ul>
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-xl border border-[#e5e5e5] bg-white p-4 lg:col-span-5">
+                    <div className="flex flex-col gap-3 self-start rounded-xl border border-[#e5e5e5] bg-white p-4 lg:col-span-5">
                       <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
                         Tools &amp; Domain Stack
                       </p>

@@ -128,10 +128,77 @@
   }
 }
 
-/* Accessible Tabs active indicator using border on pseudo-element (WCAG 1.4.1 / Forced Colors safe) */
+/* Accessible Tabs active indicator & scrollbar-free horizontal scroller with fade hints */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.swiss-tablist {
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  --fade-size: 2.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: swiss-reveal-fade-start linear both, swiss-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  transition: --fade-start 0.2s, --fade-end 0.2s;
+}
+
+.swiss-tablist:dir(rtl) {
+  --fade-dir: left;
+  --fade-start-pos: 100%;
+  --fade-end-pos: 0;
+}
+
+.swiss-tablist.more-start {
+  --fade-start: var(--fade-size);
+}
+
+.swiss-tablist.more-end {
+  --fade-end: var(--fade-size);
+}
+
+@supports not (scrollbar-width: none) {
+  .swiss-tablist::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes swiss-reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes swiss-hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
 .swiss-tab {
   position: relative;
   flex: none;
+  scroll-snap-align: start;
 }
 
 .swiss-tab[aria-selected="true"]::after {
