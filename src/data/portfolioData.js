@@ -31,7 +31,7 @@ export const PROJECTS = [
     description:
       'A Greek-inspired minimalist fitness, running, walking, gym, and diet app for Android featuring high-accuracy GPS route tracking, M:SS pace telemetry, auto food nutrition math, daily notifications, and Strava-style Photo/Video Story export.',
     tags: ['React', 'Capacitor 9', 'Leaflet', 'Android CI'],
-    image: '/images/nikar-ss.png',
+    image: '/images/nikar-ss.webp',
     imageAlt: 'Preview of NIKAR Android fitness and GPS tracking app',
     liveUrl: 'https://github.com/user-9967/Nikar/releases',
     githubUrl: 'https://github.com/user-9967/Nikar',
@@ -47,7 +47,7 @@ export const PROJECTS = [
     description:
       'Fast, ephemeral PC-to-phone and multi-device file transfer with zero file size limit (~40 KB payload). Uses WebRTC P2P, Cloudflare D1 signaling, 6-digit OTP pairing, QR scanner, and an offline Node.js Wi-Fi drop mode.',
     tags: ['WebRTC', 'Cloudflare Pages', 'D1 SQL', 'Node.js'],
-    image: '/images/campus-beam-ss.png',
+    image: '/images/campus-beam-ss.webp',
     imageAlt: 'Preview of CampusBeam P2P and offline file sharing platform',
     liveUrl: 'https://campus-beam.pages.dev/',
     githubUrl: 'https://github.com/user-9967/campus-beam',
@@ -62,7 +62,7 @@ export const PROJECTS = [
     description:
       'A high-performance, e-ink-inspired personal link manager featuring secure master-password authentication, persistent local storage, section categorization, and JSON backup/restore.',
     tags: ['JavaScript', 'LocalStorage', 'Vercel'],
-    image: '/images/linkflow-ss.png',
+    image: '/images/linkflow-ss.webp',
     imageAlt: 'Screenshot preview of LinkFlow personal link organizer interface',
     liveUrl: 'https://linkkflow.vercel.app',
     githubUrl: 'https://github.com/user-9967/LINKKFLOW',
@@ -77,7 +77,7 @@ export const PROJECTS = [
     description:
       'A professional service landing page and management platform for electronics repair and component-level installations with integrated scheduling.',
     tags: ['HTML5/CSS3', 'JavaScript', 'Netlify'],
-    image: '/images/unifix-ss.png',
+    image: '/images/unifix-ss.webp',
     imageAlt: 'Screenshot preview of UniFix electronics repair service web platform',
     liveUrl: 'https://unifixx.netlify.app',
     githubUrl: 'https://github.com/user-9967/unifix',

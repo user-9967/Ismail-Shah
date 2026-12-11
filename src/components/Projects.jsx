@@ -26,9 +26,13 @@ function ProjectScreenshot({ project }) {
         <img
           src={project.image}
           alt={project.imageAlt}
+          width={960}
+          height={600}
+          loading={project.index === '01' || project.index === '02' ? 'eager' : 'lazy'}
+          fetchPriority={project.index === '01' || project.index === '02' ? 'high' : 'auto'}
           onError={() => setImgFailed(true)}
           decoding="async"
-          className="h-[calc(100%-33px)] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="h-[calc(100%-33px)] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
         />
       ) : (
         /* Architectural drop-in wireframe container when screenshot PNG is not yet placed */
