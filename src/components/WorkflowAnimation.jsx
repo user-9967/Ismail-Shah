@@ -61,22 +61,22 @@ export default function WorkflowAnimation() {
       id="workflow"
       tabIndex={-1}
       aria-labelledby="workflow-heading"
-      className="border-b border-[#e5e5e5] bg-neutral-50 py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-16 transition-colors sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
+            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
               04 / HOW IT WORKS
             </p>
             <h2
               id="workflow-heading"
-              className="font-display text-2xl font-bold tracking-tight text-[#0a0a0a] sm:text-4xl"
+              className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
             >
               /APP WORKFLOW
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-neutral-600">
+            <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
               {activePipeline.subtitle}
             </p>
           </div>
@@ -85,7 +85,7 @@ export default function WorkflowAnimation() {
             <button
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#e5e5e5] bg-white px-4 py-1.5 font-mono text-xs font-medium text-[#0a0a0a] transition-colors hover:border-[#0a0a0a] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
             >
               {isPlaying ? (
                 <>
@@ -103,7 +103,7 @@ export default function WorkflowAnimation() {
             <button
               type="button"
               onClick={handleStepNext}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#0a0a0a] bg-[#0a0a0a] px-4 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#181818] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--btn-solid-bg)] px-4 py-1.5 font-mono text-xs font-medium text-[var(--btn-solid-text)] transition-colors hover:bg-[var(--btn-solid-hover)] cursor-pointer"
             >
               <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Next Step</span>
@@ -129,8 +129,8 @@ export default function WorkflowAnimation() {
                 onKeyDown={(e) => handlePipelineKeyDown(e, index)}
                 className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                   selected
-                    ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                    : 'border-[#e5e5e5] bg-white text-neutral-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                    ? 'border-[var(--border-strong)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-text)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {pipe.label}
@@ -140,11 +140,11 @@ export default function WorkflowAnimation() {
         </div>
 
         {/* Clean Step Grid + Plain-English Explanation (No Loading Bar) */}
-        <div className="overflow-hidden rounded-2xl border border-[#e5e5e5] bg-white shadow-[0_1px_0_0_#e5e5e5]">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_1px_0_0_var(--border-subtle)]">
           <div
             role="group"
             aria-label="App workflow steps"
-            className="grid grid-cols-1 divide-y divide-[#e5e5e5] border-b border-[#e5e5e5] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+            className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
           >
             {stages.map((stage, idx) => {
               const isActive = idx === activeIndex;
@@ -159,13 +159,13 @@ export default function WorkflowAnimation() {
                   className={`flex min-h-[112px] flex-col justify-between p-5 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#0a0a0a] text-white'
-                      : 'bg-white text-[#0a0a0a] hover:bg-neutral-50'
+                      : 'bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <span
                       className={`font-mono text-xs font-semibold ${
-                        isActive ? 'text-neutral-300' : 'text-neutral-400'
+                        isActive ? 'text-neutral-300' : 'text-[var(--text-muted)]'
                       }`}
                     >
                       STEP {stage.step}
@@ -176,8 +176,8 @@ export default function WorkflowAnimation() {
                         isActive
                           ? 'border-neutral-700 bg-[#181818] text-emerald-400'
                           : isCompleted
-                            ? 'border-[#e5e5e5] bg-neutral-100 text-[#0a0a0a]'
-                            : 'border-[#e5e5e5] bg-white text-neutral-400'
+                            ? 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)]'
                       }`}
                     >
                       <span
@@ -185,8 +185,8 @@ export default function WorkflowAnimation() {
                           isActive
                             ? 'bg-emerald-400'
                             : isCompleted
-                              ? 'bg-[#0a0a0a]'
-                              : 'bg-neutral-300'
+                              ? 'bg-[var(--text-primary)]'
+                              : 'bg-neutral-400'
                         }`}
                         aria-hidden="true"
                       />
@@ -200,7 +200,7 @@ export default function WorkflowAnimation() {
                     </p>
                     <p
                       className={`mt-1 text-xs ${
-                        isActive ? 'text-neutral-300' : 'text-neutral-500'
+                        isActive ? 'text-neutral-300' : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {stage.subtitle || stage.layer}

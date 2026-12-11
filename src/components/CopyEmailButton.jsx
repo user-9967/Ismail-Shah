@@ -81,7 +81,7 @@ export default function CopyEmailButton({
         className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
           isDark
             ? 'border-[#262626] bg-[#181818] text-neutral-300 hover:border-white hover:text-white'
-            : 'border-[#e5e5e5] bg-white text-[#0a0a0a] hover:border-[#0a0a0a] hover:bg-neutral-50'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]'
         }`}
       >
         {status === 'copied' ? (

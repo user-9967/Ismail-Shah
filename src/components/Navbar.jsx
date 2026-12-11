@@ -80,10 +80,10 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e5e5e5] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-md transition-colors">
       <a
         href="#main-content"
-        className="visually-hidden fixed left-4 top-3 z-50 rounded-full bg-[#0a0a0a] px-4 py-2 font-mono text-xs font-medium text-white shadow-lg"
+        className="visually-hidden fixed left-4 top-3 z-50 rounded-full bg-[var(--btn-solid-bg)] px-4 py-2 font-mono text-xs font-medium text-[var(--btn-solid-text)] shadow-lg"
       >
         Skip to main content
       </a>
@@ -91,7 +91,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Left: Status Pill Indicator */}
         <div className="flex min-w-0 items-center">
-          <div className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-[#e5e5e5] bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium tracking-tight text-[#0a0a0a] sm:px-3.5 sm:text-xs">
+          <div className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 font-mono text-[11px] font-medium tracking-tight text-[var(--text-primary)] sm:px-3.5 sm:text-xs">
             <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
               <span className="status-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
@@ -111,12 +111,12 @@ export default function Navbar() {
                 href={item.href}
                 aria-current={isCurrent ? 'true' : undefined}
                 className={`scrollspy-link inline-flex items-baseline gap-1 py-1 text-sm font-medium transition-colors ${fallbackClass} ${
-                  isCurrent ? 'text-[#0a0a0a]' : 'text-neutral-500 hover:text-[#0a0a0a]'
+                  isCurrent ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{item.label}</span>
                 {item.count && (
-                  <span className="font-mono text-[11px] text-neutral-400">[{item.count}]</span>
+                  <span className="font-mono text-[11px] opacity-70">[{item.count}]</span>
                 )}
               </a>
             );
@@ -127,7 +127,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <a
             href="#contact"
-            className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-[#0a0a0a] px-4 py-2 text-xs font-semibold tracking-tight text-white transition-colors hover:bg-[#181818] sm:inline-flex sm:text-sm"
+            className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--btn-solid-bg)] px-4 py-2 text-xs font-semibold tracking-tight text-[var(--btn-solid-text)] transition-colors hover:bg-[var(--btn-solid-hover)] sm:inline-flex sm:text-sm"
           >
             <span>Let&apos;s Talk</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function Navbar() {
             aria-controls="mobile-nav-menu"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-[#e5e5e5] bg-white px-3 text-[#0a0a0a] transition-colors hover:border-[#0a0a0a] md:hidden cursor-pointer"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] md:hidden cursor-pointer"
           >
             {menuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

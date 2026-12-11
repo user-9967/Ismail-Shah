@@ -10,7 +10,7 @@ export default function Footer() {
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="bg-[#0a0a0a] text-white"
+      className="border-t border-[#262626] bg-[#0a0a0a] text-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         {/* Main CTA Block */}

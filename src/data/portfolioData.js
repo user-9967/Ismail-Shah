@@ -15,10 +15,10 @@ export const PROFILE = {
 };
 
 export const PROJECT_TABS = [
-  { id: 'all', label: 'All', count: '04' },
+  { id: 'all', label: 'All', count: '06' },
   { id: 'mobile-apps', label: 'Mobile Apps', count: '01' },
   { id: 'web-apps', label: 'Web Apps', count: '03' },
-  { id: 'infra-tools', label: 'Infrastructure & P2P', count: '02' },
+  { id: 'jp-staffing', label: 'JP Staffing', count: '03' },
 ];
 
 export const PROJECTS = [
@@ -37,13 +37,18 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/user-9967/Nikar',
     ctaLabel: 'Download APK',
     metrics: ['Live GPS & M:SS Pace', 'Photo/Video Story Export', 'In-App Auto-Updater'],
+    specs: [
+      { label: 'Target', value: 'Android 10+ APK' },
+      { label: 'Telemetry', value: 'GPS Filter · M:SS Pace' },
+      { label: 'Exports', value: '9:16 Photo & Video' },
+    ],
   },
   {
     id: 'campus-beam',
     index: '02',
     title: 'CampusBeam - Unlimited P2P & Offline File Sharing',
     categoryLabel: 'Web App · P2P & Edge Relay',
-    categories: ['all', 'web-apps', 'infra-tools'],
+    categories: ['all', 'web-apps'],
     description:
       'Fast, ephemeral PC-to-phone and multi-device file transfer with zero file size limit (~40 KB payload). Uses WebRTC P2P, Cloudflare D1 signaling, 6-digit OTP pairing, QR scanner, and an offline Node.js Wi-Fi drop mode.',
     tags: ['WebRTC', 'Cloudflare Pages', 'D1 SQL', 'Node.js'],
@@ -52,6 +57,11 @@ export const PROJECTS = [
     liveUrl: 'https://campus-beam.pages.dev/',
     githubUrl: 'https://github.com/user-9967/campus-beam',
     metrics: ['Zero Size Limit', '6-Digit & QR Pairing', 'Ephemeral Auto-Wipe'],
+    specs: [
+      { label: 'Transport', value: 'WebRTC + Edge Fallback' },
+      { label: 'Bundle', value: '~40 KB Ultra-Light' },
+      { label: 'Pairing', value: '6-Digit OTP · Lens QR' },
+    ],
   },
   {
     id: 'linkflow',
@@ -67,21 +77,77 @@ export const PROJECTS = [
     liveUrl: 'https://linkkflow.vercel.app',
     githubUrl: 'https://github.com/user-9967/LINKKFLOW',
     metrics: ['Zero-Backend Persistence', 'Master-Password Lock', 'JSON Snapshot Export'],
+    specs: [
+      { label: 'Storage', value: 'LocalStorage Vault' },
+      { label: 'Security', value: 'Master-Password Gate' },
+      { label: 'Backup', value: 'JSON Import / Export' },
+    ],
   },
   {
-    id: 'unifix',
+    id: 'export-dashboard',
     index: '04',
-    title: 'UniFix - Electronics Repair Service Web Platform',
-    categoryLabel: 'Web Platform · Service Operations',
-    categories: ['all', 'web-apps', 'infra-tools'],
+    title: 'Global Buyer Discovery & Outreach Dashboard',
+    categoryLabel: 'JP Staffing Assignment · Python Web App',
+    categories: ['all', 'web-apps', 'jp-staffing'],
     description:
-      'A professional service landing page and management platform for electronics repair and component-level installations with integrated scheduling.',
-    tags: ['HTML5/CSS3', 'JavaScript', 'Netlify'],
-    image: '/images/unifix-ss.webp',
-    imageAlt: 'Screenshot preview of UniFix electronics repair service web platform',
-    liveUrl: 'https://unifixx.netlify.app',
-    githubUrl: 'https://github.com/user-9967/unifix',
-    metrics: ['Integrated Scheduling', 'Component Diagnostics', 'Responsive Service UI'],
+      'Full-stack buyer prospecting dashboard built for the JP Staffing selection assignment. Scrapes US wholesale buyers from Google Maps via Playwright, extracts contact emails, classifies B2B vs. personal accounts with Gemini 2.0 Flash, and runs duplicate-safe SMTP campaigns.',
+    tags: ['Python', 'Playwright', 'Gemini 2.0', 'SMTP & CSV'],
+    image: '/images/export-dashboard-ss.webp',
+    imageAlt: 'Preview banner of Global Buyer Discovery and Outreach Dashboard showing KPIs, 3-line trend chart, and buyer table',
+    liveUrl: '', // Paste deployed live demo URL here when hosted
+    githubUrl: '', // Paste GitHub repository URL here when published
+    addressLabel: 'demo-sandbox · deploy slot open',
+    metrics: ['Real-Time Maps Scraper', 'B2B AI Classification', 'Sent-Log Deduplication'],
+    specs: [
+      { label: 'Backend', value: 'Python HTTPServer · ThreadPool' },
+      { label: 'AI / Scrape', value: 'Playwright · Gemini 2.0 Flash' },
+      { label: 'Campaigns', value: 'SMTP SSL · sent_log.csv Guard' },
+    ],
+    previewType: 'export-dashboard',
+  },
+  {
+    id: 'autoapply-c2c',
+    index: '05',
+    title: 'AutoApply - Java Developer (C2C) AI Pipeline',
+    categoryLabel: 'JP Staffing Assignment · Automation & LLM',
+    categories: ['all', 'jp-staffing'],
+    description:
+      'Automated 24-hour LinkedIn C2C recruiter outreach pipeline built for the JP Staffing API task. Uses a persistent Playwright browser profile, extracts structured recruiter JSON via Groq Llama-3.1-8B (with regex fallback), deduplicates in SQLite, and emails HTML candidate submissions.',
+    tags: ['Python', 'Playwright', 'Groq LLM', 'SQLite'],
+    image: '/images/autoapply-c2c-ss.webp',
+    imageAlt: 'Preview banner of AutoApply Java Developer C2C automation pipeline showing CLI trace and module specs',
+    liveUrl: '', // Paste deployed worker/video URL here when hosted
+    githubUrl: '', // Paste GitHub repository URL here when published
+    addressLabel: 'cli-sandbox · deploy slot open',
+    metrics: ['24h LinkedIn Search', 'Groq LLM + Regex', 'SQLite Recruiter Dedup'],
+    specs: [
+      { label: 'Query Scope', value: 'Last 24h (-bench -sales -W2)' },
+      { label: 'Extractor', value: 'Groq llama-3.1-8b + Regex' },
+      { label: 'Persistence', value: 'SQLite (autoapply.db) + SSL' },
+    ],
+    previewType: 'autoapply-c2c',
+  },
+  {
+    id: 'ecole-ux',
+    index: '06',
+    title: 'Ecole Globale - Homepage UI/UX Audit & Wireframe',
+    categoryLabel: 'JP Staffing Assignment · UI/UX Design',
+    categories: ['all', 'jp-staffing'],
+    description:
+      'Three-page UX evaluation and above-the-fold wireframe redesign for Ecole Globale International Girls’ School. Diagnoses conversion blockers (immediate full-screen modal, low hero contrast, missing Grade selector) and prototypes a high-clarity parent admission flow.',
+    tags: ['UI/UX Audit', 'Wireframing', 'Conversion UX', 'Accessibility'],
+    image: '/images/ecole-ux-ss.webp',
+    imageAlt: 'Preview banner of Ecole Globale UI/UX Audit and Above-the-Fold Wireframe Redesign',
+    liveUrl: '', // Paste Figma / hosted case study URL here when live
+    githubUrl: '', // Paste GitHub repository URL here when published
+    addressLabel: 'ux-wireframe · deploy slot open',
+    metrics: ['3-Page UX Audit', 'Above-the-Fold Wireframe', 'Zero-Popup Arrival'],
+    specs: [
+      { label: 'Audit Target', value: 'ecoleglobale.com Parent Flow' },
+      { label: 'Core Fixes', value: 'Remove Blocker · Add Contact & Grade' },
+      { label: 'Deliverable', value: '3-Page Audit + Wireframe Spec' },
+    ],
+    previewType: 'ecole-ux',
   },
 ];
 
@@ -328,6 +394,53 @@ export const WORKFLOW_PIPELINES = [
         summary:
           'Seconds after the download finishes, temporary transfer pieces are automatically cleared so nothing stays stored on any server.',
         highlights: ['Zero Server Storage', 'Auto-Wiped After Use', '100% Private'],
+      },
+    ],
+  },
+  {
+    id: 'jp-staffing',
+    label: 'JP Staffing Work',
+    subtitle: 'How the buyer discovery, C2C outreach, and UX audit assignments work together',
+    stages: [
+      {
+        id: 'find',
+        step: '01',
+        label: 'DISCOVER LEADS',
+        shortLabel: 'Find Real Leads',
+        layer: 'Search & Scrape',
+        summary:
+          'Automatically searches LinkedIn C2C job posts from the last 24 hours and US Google Maps business directories so teams start with fresh, real leads instead of outdated spreadsheets.',
+        highlights: ['Past-24h Filter', 'Live Maps Discovery', 'Zero Manual Copy'],
+      },
+      {
+        id: 'verify',
+        step: '02',
+        label: 'AI EXTRACTION',
+        shortLabel: 'Verify & Classify',
+        layer: 'AI Filtering',
+        summary:
+          'Reads unstructured posts and websites with Groq Llama-3.1 and Gemini AI to separate real B2B & US C2C contacts from invalid emails, personal Gmail accounts, and wrong locations.',
+        highlights: ['Groq + Regex Fallback', 'B2B vs Personal Check', 'Email Validation'],
+      },
+      {
+        id: 'dedup',
+        step: '03',
+        label: 'SAFE OUTREACH',
+        shortLabel: 'Dedup & Send Mail',
+        layer: 'Anti-Spam Guard',
+        summary:
+          'Checks SQLite and CSV campaign logs before sending any customized HTML submission or catalog brochure via SMTP, making sure the same recruiter or buyer is never emailed twice.',
+        highlights: ['Zero Duplicate Sends', 'PDF Brochure / Resume', 'CSV Report Export'],
+      },
+      {
+        id: 'ux',
+        step: '04',
+        label: 'UX CONVERSION',
+        shortLabel: 'Clear Onboarding UX',
+        layer: 'UI/UX Redesign',
+        summary:
+          'Audits user entry flows like Ecole Globale’s admission homepage to replace jarring popups and low-contrast menus with clean above-the-fold forms and direct action paths.',
+        highlights: ['No Blocking Popups', 'Accessible Contrast', 'Interactive Sandboxes'],
       },
     ],
   },

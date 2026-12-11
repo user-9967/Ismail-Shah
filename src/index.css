@@ -3,6 +3,42 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --bg-page: #ffffff;
+    --bg-subtle: #fafafa;
+    --bg-card: #ffffff;
+    --bg-nav: rgba(255, 255, 255, 0.9);
+    --border-subtle: #e5e5e5;
+    --border-strong: #0a0a0a;
+    --text-primary: #0a0a0a;
+    --text-secondary: #404040;
+    --text-muted: #525252;
+    --hero-bg: #FAF8F4;
+    --btn-solid-bg: #0a0a0a;
+    --btn-solid-text: #ffffff;
+    --btn-solid-hover: #1f1f1f;
+    --grid-line: rgba(10, 10, 10, 0.045);
+  }
+
+  :root[data-theme="night"] {
+    color-scheme: dark;
+    --bg-page: #090b0f;
+    --bg-subtle: #11141b;
+    --bg-card: #151922;
+    --bg-nav: rgba(9, 11, 15, 0.88);
+    --border-subtle: #252a36;
+    --border-strong: #f5f5f4;
+    --text-primary: #f5f5f4;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+    --hero-bg: #0d1017;
+    --btn-solid-bg: #f5f5f4;
+    --btn-solid-text: #090b0f;
+    --btn-solid-hover: #e5e5e5;
+    --grid-line: rgba(255, 255, 255, 0.04);
+  }
+
   html {
     scroll-padding-top: 5.5rem;
     line-height: 1.5;
@@ -16,9 +52,16 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #0a0a0a;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    transition: background-color 0.45s ease, color 0.35s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
   }
 
   h1, h2, h3 {
@@ -59,7 +102,7 @@
 .hero-outline-word {
   font-weight: 300;
   color: transparent;
-  -webkit-text-stroke: 1.75px #0a0a0a;
+  -webkit-text-stroke: 1.75px var(--text-primary);
 }
 
 @media (forced-colors: active) {
@@ -72,9 +115,20 @@
 /* Subtle e-ink architectural grid background */
 .swiss-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Smooth celestial orb arc motion inside Hero SVG */
+.celestial-orb {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celestial-orb {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  }
 }
 
 /* Scrollspy navigation: native scroll-target-group with :is() fallback class */
@@ -95,11 +149,11 @@
 }
 
 .scrollspy-link:is(:target-current, .target-current) {
-  color: #0a0a0a;
+  color: var(--text-primary);
 }
 
 .scrollspy-link:is(:target-current, .target-current)::after {
-  border-block-end-color: #0a0a0a;
+  border-block-end-color: var(--text-primary);
 }
 
 /* Pulsing green status dot — motion opt-in only */
@@ -205,13 +259,29 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 2px solid #0a0a0a;
+  border-block-end: 2px solid var(--text-primary);
 }
 
 @media (forced-colors: active) {
   .swiss-tab[aria-selected="true"]::after {
     border-block-end-color: Highlight;
   }
+}
+
+/* Native Modal <dialog> Preview Rules */
+dialog.project-preview-dialog[open] {
+  display: flex;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(10, 10, 10, 0.58);
+  backdrop-filter: blur(4px);
 }
 
 /* Native <details> Accordion styling & progressive slide animation */
