@@ -40,7 +40,7 @@ export default function Capabilities() {
       id="capabilities"
       tabIndex={-1}
       aria-labelledby="capabilities-heading"
-      className="border-b border-[#e5e5e5] bg-white py-16 sm:py-24"
+      className="border-b border-[#e5e5e5] bg-white/75 py-16 backdrop-blur-[1px] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

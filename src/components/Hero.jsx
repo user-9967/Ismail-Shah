@@ -6,9 +6,38 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative border-b border-[#e5e5e5] bg-white"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-10"
     >
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      {/* Minimalist monochrome cut-paper ridges */}
+      <svg
+        viewBox="0 0 1440 190"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-24 w-full sm:h-32"
+      >
+        <defs>
+          <filter id="heroMinPaper" x="-10%" y="-20%" width="120%" height="140%">
+            <feDropShadow dx="0" dy="-5" stdDeviation="7" floodColor="#0a0a0a" floodOpacity="0.06" />
+          </filter>
+        </defs>
+        <path
+          d="M0,85 C260,35 490,115 770,62 C1030,14 1250,92 1440,48 L1440,190 L0,190 Z"
+          fill="#F4F4F4"
+          filter="url(#heroMinPaper)"
+        />
+        <path
+          d="M0,125 C310,85 540,150 830,104 C1110,60 1280,130 1440,98 L1440,190 L0,190 Z"
+          fill="#EAEAEA"
+          filter="url(#heroMinPaper)"
+        />
+        <path
+          d="M0,162 C380,136 650,182 980,148 C1200,124 1340,164 1440,146 L1440,190 L0,190 Z"
+          fill="#FFFFFF"
+          filter="url(#heroMinPaper)"
+        />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         {/* Top Swiss Metadata Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4 font-mono text-xs uppercase tracking-widest text-neutral-500">
           <span>/00 — PORTFOLIO INDEX</span>

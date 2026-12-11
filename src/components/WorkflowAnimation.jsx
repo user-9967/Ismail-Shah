@@ -57,7 +57,7 @@ export default function WorkflowAnimation() {
       id="workflow"
       tabIndex={-1}
       aria-labelledby="workflow-heading"
-      className="border-b border-[#e5e5e5] bg-neutral-50 py-16 sm:py-20"
+      className="border-b border-[#e5e5e5] bg-neutral-50/75 py-16 backdrop-blur-[1px] sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -195,11 +195,11 @@ export default function WorkflowAnimation() {
                     </p>
                   </div>
 
-                  {/* Animated progress beam on active stage */}
+                  {/* Minimalist animated loading bar on active stage */}
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-0 h-1 bg-emerald-400 transition-[width] duration-75"
+                      className="absolute bottom-0 left-0 h-[2px] bg-white transition-[width] duration-75"
                       style={{ width: `${isPlaying ? progress : 100}%` }}
                     />
                   )}
