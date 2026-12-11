@@ -75,8 +75,8 @@
   background-size: 16px 16px;
 }
 
-/* Flowing green diagram connector animation */
-@keyframes flowGreenLine {
+/* Flowing soft connector animation */
+@keyframes flowSoftLine {
   from {
     stroke-dashoffset: 24;
   }
@@ -85,9 +85,15 @@
   }
 }
 
-.flow-green-line {
+.flow-soft-line {
   stroke-dasharray: 6 6;
-  animation: flowGreenLine 0.9s linear infinite;
+  animation: flowSoftLine 0.9s linear infinite;
+}
+
+/* NIKAR poster halftone texture for project cards */
+.nikar-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 0);
+  background-size: 16px 16px;
 }
 
 /* Subtle e-ink architectural grid background */

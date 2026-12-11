@@ -44,13 +44,13 @@ export default function WorkflowAnimation() {
       id="workflow"
       tabIndex={-1}
       aria-labelledby="workflow-heading"
-      className="border-b border-[#e5e5e5] bg-white/80 py-16 backdrop-blur-[2px] sm:py-20"
+      className="border-b border-[#e5e5e5]/70 bg-transparent py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-500">
+            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-neutral-700">
               04 / INTERACTIVE FLOW DIAGRAM
             </p>
             <h2
@@ -59,7 +59,7 @@ export default function WorkflowAnimation() {
             >
               /HOW THE APPS WORK
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-neutral-600">
+            <p className="mt-2 max-w-xl text-sm text-neutral-700">
               {activePipeline.subtitle}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function WorkflowAnimation() {
             <button
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#e5e5e5] bg-white px-4 py-1.5 font-mono text-xs font-medium text-[#0a0a0a] transition-colors hover:border-[#0a0a0a] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#0a0a0a]/20 bg-white/90 px-4 py-1.5 font-mono text-xs font-medium text-[#0a0a0a] transition-colors hover:border-[#0a0a0a] cursor-pointer"
             >
               {isPlaying ? (
                 <>
@@ -108,7 +108,7 @@ export default function WorkflowAnimation() {
                 className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                   selected
                     ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                    : 'border-[#e5e5e5] bg-white text-neutral-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                    : 'border-[#0a0a0a]/15 bg-white/90 text-neutral-700 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
                 }`}
               >
                 {pipe.label}
@@ -117,8 +117,8 @@ export default function WorkflowAnimation() {
           })}
         </div>
 
-        {/* GitDiagram-Style Visual Flowchart with Flowing Green Connectors */}
-        <div className="overflow-hidden rounded-2xl border border-[#e5e5e5] bg-[#FAF8F3] p-5 shadow-[0_6px_24px_-12px_rgba(10,10,10,0.12)] sm:p-8">
+        {/* GitDiagram-Style Visual Flowchart with Soft Terracotta/Clay Connectors */}
+        <div className="overflow-hidden rounded-2xl border border-[#0a0a0a]/15 bg-[#FCF9F3]/95 p-5 shadow-[0_14px_34px_-16px_rgba(10,10,10,0.18)] backdrop-blur-sm sm:p-8">
           <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-0">
             {stages.map((stage, idx) => {
               const isActive = idx === activeIndex;
@@ -134,27 +134,27 @@ export default function WorkflowAnimation() {
                     aria-current={isActive ? 'step' : undefined}
                     className={`w-full rounded-xl border-2 p-4 text-left transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? 'border-emerald-500 bg-[#0a0a0a] text-white shadow-[0_8px_24px_-6px_rgba(16,185,129,0.45)] -translate-y-0.5'
+                        ? 'border-[#C87D65] bg-[#141414] text-white shadow-[0_12px_28px_-10px_rgba(200,125,101,0.45)] -translate-y-0.5'
                         : isPassed
-                          ? 'border-emerald-500/70 bg-white text-[#0a0a0a]'
-                          : 'border-[#e5e5e5] bg-white text-[#0a0a0a] hover:border-neutral-400'
+                          ? 'border-[#B9C8B2] bg-white text-[#0a0a0a]'
+                          : 'border-[#E5DDD0] bg-white/90 text-[#0a0a0a] hover:border-[#C87D65]/60'
                     }`}
                   >
                     <div className="mb-2.5 flex items-center justify-between gap-2">
                       <span
                         className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
                           isActive
-                            ? 'bg-emerald-500 text-[#0a0a0a]'
+                            ? 'bg-[#E2B8A4] text-[#141414]'
                             : isPassed
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-neutral-100 text-neutral-500'
+                              ? 'bg-[#EAEFE6] text-[#4A5D4E]'
+                              : 'bg-[#F3EDE2] text-neutral-600'
                         }`}
                       >
                         Step {stage.step}
                       </span>
                       <span
                         className={`font-mono text-[10px] font-semibold uppercase ${
-                          isActive ? 'text-emerald-400' : 'text-neutral-400'
+                          isActive ? 'text-[#E2B8A4]' : 'text-neutral-500'
                         }`}
                       >
                         {stage.badge}
@@ -166,54 +166,52 @@ export default function WorkflowAnimation() {
                     </p>
                     <p
                       className={`mt-1 text-xs ${
-                        isActive ? 'text-neutral-300' : 'text-neutral-500'
+                        isActive ? 'text-neutral-300' : 'text-neutral-600'
                       }`}
                     >
                       {stage.subtitle}
                     </p>
                   </button>
 
-                  {/* Green SVG Connector Arrow (Only green line — no loading bar) */}
+                  {/* Soft Terracotta/Sage SVG Connector Line */}
                   {!isLast && (
                     <div
                       className="flex shrink-0 items-center justify-center py-1 lg:px-2 lg:py-0"
                       aria-hidden="true"
                     >
-                      {/* Desktop horizontal flowing green line */}
                       <svg className="hidden h-6 w-10 lg:block" viewBox="0 0 40 24" fill="none">
                         <line
                           x1="2"
                           y1="12"
                           x2="34"
                           y2="12"
-                          stroke={isActive || isPassed ? '#10b981' : '#d4d4d8'}
+                          stroke={isActive ? '#C87D65' : isPassed ? '#8CA08E' : '#D6CEC0'}
                           strokeWidth="2.5"
                           strokeLinecap="round"
-                          className={isActive ? 'flow-green-line' : ''}
+                          className={isActive ? 'flow-soft-line' : ''}
                         />
                         <path
                           d="M28 6L36 12L28 18"
-                          stroke={isActive || isPassed ? '#10b981' : '#d4d4d8'}
+                          stroke={isActive ? '#C87D65' : isPassed ? '#8CA08E' : '#D6CEC0'}
                           strokeWidth="2.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
                       </svg>
-                      {/* Mobile vertical green connector */}
                       <svg className="h-7 w-6 lg:hidden" viewBox="0 0 24 28" fill="none">
                         <line
                           x1="12"
                           y1="2"
                           x2="12"
                           y2="22"
-                          stroke={isActive || isPassed ? '#10b981' : '#d4d4d8'}
+                          stroke={isActive ? '#C87D65' : isPassed ? '#8CA08E' : '#D6CEC0'}
                           strokeWidth="2.5"
                           strokeLinecap="round"
-                          className={isActive ? 'flow-green-line' : ''}
+                          className={isActive ? 'flow-soft-line' : ''}
                         />
                         <path
                           d="M6 17L12 24L18 17"
-                          stroke={isActive || isPassed ? '#10b981' : '#d4d4d8'}
+                          stroke={isActive ? '#C87D65' : isPassed ? '#8CA08E' : '#D6CEC0'}
                           strokeWidth="2.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -227,10 +225,10 @@ export default function WorkflowAnimation() {
           </div>
 
           {/* Plain-English Diagram Node Explanation Card */}
-          <div className="mt-6 rounded-xl border border-[#e5e5e5] bg-white p-5 sm:p-6">
+          <div className="mt-6 rounded-xl border border-[#E5DDD0] bg-white p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[#9E563F]">
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     STEP {activeStage.step} — {activeStage.label}
@@ -245,9 +243,9 @@ export default function WorkflowAnimation() {
                 {activeStage.highlights.map((item) => (
                   <li
                     key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1 font-mono text-[11px] font-medium text-emerald-900"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E4C2B3] bg-[#FAF0EB] px-3 py-1 font-mono text-[11px] font-medium text-[#6F3320]"
                   >
-                    <CheckCircle2 className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                    <CheckCircle2 className="h-3 w-3 text-[#C87D65]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
