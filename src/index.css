@@ -16,7 +16,7 @@
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #f9f6f0;
     color: #0a0a0a;
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
@@ -67,6 +67,27 @@
     color: CanvasText;
     -webkit-text-stroke: 0;
   }
+}
+
+/* Subtle paper grain & architectural grid */
+.paper-grain {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.05) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Flowing green diagram connector animation */
+@keyframes flowGreenLine {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-green-line {
+  stroke-dasharray: 6 6;
+  animation: flowGreenLine 0.9s linear infinite;
 }
 
 /* Subtle e-ink architectural grid background */

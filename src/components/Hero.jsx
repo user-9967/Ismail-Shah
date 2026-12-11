@@ -6,9 +6,43 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="swiss-grid-bg relative border-b border-[#e5e5e5] bg-white"
+      className="swiss-grid-bg relative overflow-hidden border-b border-[#e5e5e5] bg-transparent pb-12"
     >
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      {/* Layered Wayfare paper-cut horizon across bottom of hero */}
+      <svg
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-28 w-full sm:h-36"
+      >
+        <defs>
+          <filter id="heroPaperShadow" x="-10%" y="-20%" width="120%" height="140%">
+            <feDropShadow dx="0" dy="-5" stdDeviation="7" floodColor="#0a0a0a" floodOpacity="0.08" />
+          </filter>
+        </defs>
+        <path
+          d="M0,95 C260,40 480,130 760,72 C1020,18 1240,105 1440,58 L1440,220 L0,220 Z"
+          fill="#DCE4E8"
+          filter="url(#heroPaperShadow)"
+        />
+        <path
+          d="M0,135 C300,92 520,165 820,115 C1100,68 1270,145 1440,110 L1440,220 L0,220 Z"
+          fill="#D7DFD1"
+          filter="url(#heroPaperShadow)"
+        />
+        <path
+          d="M0,175 C360,142 620,200 940,158 C1180,126 1330,175 1440,152 L1440,220 L0,220 Z"
+          fill="#EAE0D0"
+          filter="url(#heroPaperShadow)"
+        />
+        <path
+          d="M0,202 C410,182 690,216 1020,192 C1220,176 1350,204 1440,194 L1440,220 L0,220 Z"
+          fill="#E8CFC2"
+          filter="url(#heroPaperShadow)"
+        />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         {/* Top Swiss Metadata Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4 font-mono text-xs uppercase tracking-widest text-neutral-500">
           <span>/00 — PORTFOLIO INDEX</span>
