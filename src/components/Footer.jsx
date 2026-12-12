@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import CopyEmailButton from './CopyEmailButton';
 
@@ -27,7 +27,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-xl">
-            Together, we can create something clear and impactful. Let&apos;s collaborate.
+            Together, we can create something clear and impactful. Follow my build logs on Instagram or connect on LinkedIn.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -83,6 +83,18 @@ export default function Footer() {
             >
               <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>LinkedIn</span>
+              <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+            </a>
+
+            <a
+              href={PROFILE.links.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow @ismailbuilts on Instagram"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#262626] bg-[#181818] px-4 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white hover:text-white"
+            >
+              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Instagram</span>
               <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
             </a>
           </div>

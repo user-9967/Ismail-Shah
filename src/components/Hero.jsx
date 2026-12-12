@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileDown, Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, FileDown, Github, Instagram, Linkedin, Mail, Moon, Sun } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import CopyEmailButton from './CopyEmailButton';
 
@@ -321,6 +321,18 @@ export default function Hero({ mode = 'auto', theme = 'day', cycleMode, celestia
                 >
                   <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={PROFILE.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow @ismailbuilts on Instagram"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--btn-solid-bg)] hover:text-[var(--btn-solid-text)]"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>@ismailbuilts</span>
                   <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
 
