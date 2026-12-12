@@ -87,21 +87,21 @@ export const PROJECTS = [
     id: 'export-dashboard',
     index: '04',
     title: 'Global Buyer Discovery & Outreach Dashboard',
-    categoryLabel: 'JP Staffing Assignment · Python Web App',
+    categoryLabel: 'JP Staffing · US API Export Team',
     categories: ['all', 'web-apps', 'jp-staffing'],
     description:
-      'Full-stack buyer prospecting dashboard built for the JP Staffing selection assignment. Scrapes US wholesale buyers from Google Maps via Playwright, extracts contact emails, classifies B2B vs. personal accounts with Gemini 2.0 Flash, and runs duplicate-safe SMTP campaigns.',
-    tags: ['Python', 'Playwright', 'Gemini 2.0', 'SMTP & CSV'],
+      'Built for JP Staffing’s US-based API Export Team selection assessment. Looks up US wholesale buyers via Playwright, checks business domains vs. personal emails, and sends duplicate-safe outreach from one local dashboard.',
+    tags: ['Python', 'Playwright', 'CSV Logs', 'SMTP'],
     image: '/images/export-dashboard-ss.webp',
-    imageAlt: 'Preview banner of Global Buyer Discovery and Outreach Dashboard showing KPIs, 3-line trend chart, and buyer table',
+    imageAlt: 'Preview of Global Buyer Discovery and Outreach Dashboard showing buyer queue and outreach progress',
     liveUrl: '', // Paste deployed live demo URL here when hosted
     githubUrl: '', // Paste GitHub repository URL here when published
     addressLabel: 'demo-sandbox · deploy slot open',
-    metrics: ['Real-Time Maps Scraper', 'B2B AI Classification', 'Sent-Log Deduplication'],
+    metrics: ['US Buyer Lookup', 'B2B Domain Check', 'Sent-Log Deduplication'],
     specs: [
       { label: 'Backend', value: 'Python HTTPServer · ThreadPool' },
-      { label: 'AI / Scrape', value: 'Playwright · Gemini 2.0 Flash' },
-      { label: 'Campaigns', value: 'SMTP SSL · sent_log.csv Guard' },
+      { label: 'Lookup / Check', value: 'Playwright · Domain & Regex' },
+      { label: 'Outreach Guard', value: 'SMTP SSL · sent_log.csv' },
     ],
     previewType: 'export-dashboard',
   },

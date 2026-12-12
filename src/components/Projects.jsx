@@ -202,6 +202,14 @@ export default function Projects() {
           </div>
         </div>
 
+        {/* JP Staffing Context Note when filtering JP Staffing assignments */}
+        {activeTab === 'jp-staffing' && (
+          <div className="mb-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-4 text-sm text-[var(--text-secondary)]">
+            <strong className="font-semibold text-[var(--text-primary)]">Why JP Staffing is here:</strong>{' '}
+            These three projects were built as hands-on technical selection assessments for JP Staffing&apos;s US-based API CTC and API Export teams—demonstrating practical lead lookup, recruiter outreach automation, and UX problem-solving.
+          </div>
+        )}
+
         {/* Projects Grid (Tabpanel) */}
         <div
           role="tabpanel"
